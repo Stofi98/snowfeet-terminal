@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:black;
+    color:#f5f5f5;
+    font-family:'VT323', monospace;
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+}
+
+
+
+/* SNOW CANVAS */
+
+#snow{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+
+
+
+/* CRT EFFECT */
+
+.crt::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:
+    repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.03),
+        rgba(255,255,255,0.03) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    pointer-events:none;
+    z-index:999;
+}
+
+.crt::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(255,255,255,0.015);
+    animation:flicker 0.15s infinite;
+    pointer-events:none;
+    z-index:998;
+}
+
+
+
+/* INTRO SCREEN */
+
+.intro-screen{
+    position:relative;
+    z-index:2;
+
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px 20px;
+}
+
+
+
+/* LOGO */
+
+.logo{
+    font-size:clamp(7px, 1vw, 14px);
+    line-height:1.1;
+
+    margin-bottom:10px;
+
+    text-shadow:
+    0 0 5px rgba(255,255,255,0.5),
+    0 0 15px rgba(255,255,255,0.2);
+
+    transform:scale(0.9);
+}
+
+
+
+/* TAGLINE */
+
+.tagline{
+    margin-top:-5px;
+    margin-bottom:35px;
+
+    font-size:clamp(14px, 2vw, 24px);
+
+    text-transform:uppercase;
+    letter-spacing:4px;
+
+    opacity:0.75;
+}
+
+
+
+/* MOUNTAINS */
+
+.mountains{
+    margin-bottom:35px;
+
+    opacity:0.75;
+
+    font-size:clamp(8px, 1vw, 16px);
+
+    line-height:1.2;
+}
+
+
+
+/* BOOT TEXT */
+
+.boot{
+    margin-bottom:35px;
+    text-align:left;
+}
+
+.boot p{
+    margin:6px 0;
+    opacity:0.9;
+
+    animation:textFlicker 2s infinite;
+}
+
+
+
+/* BUTTON */
+
+#startBtn{
+    background:transparent;
+
+    border:2px solid white;
+
+    color:white;
+
+    font-family:inherit;
+
+    font-size:30px;
+
+    padding:16px 44px;
+
+    cursor:pointer;
+
+    transition:0.3s ease;
+
+    box-shadow:
+    0 0 10px rgba(255,255,255,0.15),
+    0 0 20px rgba(255,255,255,0.1);
+
+    letter-spacing:2px;
+}
+
+#startBtn:hover{
+
+    background:white;
+    color:black;
+
+    box-shadow:
+    0 0 20px rgba(255,255,255,0.4),
+    0 0 40px rgba(255,255,255,0.2);
+
+    transform:scale(1.03);
+}
+
+
+
+/* HINT */
+
+.hint{
+    margin-top:18px;
+
+    opacity:0.55;
+
+    font-size:18px;
+}
+
+
+
+/* TERMINAL */
+
+.terminal{
+    position:relative;
+    z-index:2;
+
+    max-width:1000px;
+
+    margin:auto;
+
+    padding:
+    60px
+    30px
+    100px;
+
+    font-size:clamp(18px, 2vw, 30px);
+
+    line-height:1.5;
+
+    white-space:pre-wrap;
+
+    text-shadow:
+    0 0 3px rgba(255,255,255,0.4),
+    0 0 8px rgba(255,255,255,0.15);
+}
+
+
+
+/* CURSOR */
+
+#output::after{
+    content:"_";
+
+    animation:blink 1s infinite;
+}
+
+
+
+/* UTILITIES */
+
+.hidden{
+    display:none;
+}
+
+
+
+/* ANIMATIONS */
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+@keyframes flicker{
+
+    0%{
+        opacity:0.02;
+    }
+
+    50%{
+        opacity:0.04;
+    }
+
+    100%{
+        opacity:0.015;
+    }
+}
+
+@keyframes textFlicker{
+
+    0%,100%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:0.8;
+    }
+}
+
+
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .intro-screen{
+        padding:30px 15px;
+    }
+
+    .logo{
+        font-size:4px;
+        transform:scale(1);
+        margin-bottom:15px;
+    }
+
+    .tagline{
+        font-size:14px;
+        letter-spacing:2px;
+        margin-bottom:28px;
+    }
+
+    .mountains{
+        font-size:7px;
+        margin-bottom:28px;
+    }
+
+    .boot{
+        width:100%;
+        max-width:320px;
+        font-size:20px;
+    }
+
+    #startBtn{
+        width:100%;
+        max-width:320px;
+
+        font-size:24px;
+
+        padding:16px 20px;
+    }
+
+    .hint{
+        font-size:16px;
+    }
+
+    .terminal{
+        padding:
+        35px
+        18px
+        70px;
+
+        font-size:22px;
+        line-height:1.45;
+    }
+
+}

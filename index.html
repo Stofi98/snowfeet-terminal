@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>SNOWFEET TERMINAL</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <canvas id="snow"></canvas>
+
+  <div class="crt"></div>
+
+  <div class="intro-screen" id="intro">
+
+<pre class="logo">
+ ██████╗███╗   ██╗ ██████╗ ██╗    ██╗███████╗███████╗███████╗████████╗
+██╔════╝████╗  ██║██╔═══██╗██║    ██║██╔════╝██╔════╝██╔════╝╚══██╔══╝
+███████╗██╔██╗ ██║██║   ██║██║ █╗ ██║█████╗  █████╗  █████╗     ██║
+╚════██║██║╚██╗██║██║   ██║██║███╗██║██╔══╝  ██╔══╝  ██╔══╝     ██║
+███████║██║ ╚████║╚██████╔╝╚███╔███╔╝██║     ███████╗███████╗   ██║
+╚══════╝╚═╝  ╚═══╝ ╚═════╝  ╚══╝╚══╝ ╚═╝     ╚══════╝╚══════╝   ╚═╝
+
+                                *
+</pre>
+
+<p class="tagline">malé lyže. velká zábava.</p>
+
+<pre class="mountains">
+                     /\        
+                /\  /  \    /\     
+           /\  /  \/    \  /  \    
+______/\__/  \/          \/    \________
+
+              *
+      *                *
+</pre>
+
+<div class="boot">
+  <p>> systém inicializován...</p>
+  <p>> načítám sněhové podmínky...</p>
+  <p>> kontrola vybavení...</p>
+  <p>> připravujeme trať...</p>
+  <p>> vše připraveno.</p>
+</div>
+
+<button id="startBtn">SPUSŤ JÍZDU</button>
+
+<p class="hint">ENTER nebo klikni pro spuštění</p>
+
+  </div>
+
+  <div class="terminal hidden" id="terminal">
+    <pre id="output"></pre>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
